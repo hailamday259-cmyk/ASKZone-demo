@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASKZON · Staging</title>
+<meta name="theme-color" content="#EDF5FF">
+<style>
+html{background:#EDF5FF}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:600 16px/1.5 system-ui,sans-serif;color:#0F1B4D}
+a{color:#0B50E9}
+</style>
+</head>
+<body>
+<p>Đang mở ASKZON… <a id="fb" href="desktop.html">Mở bản desktop</a> · <a href="mobile.html">Mở bản mobile</a></p>
+<script>
+(function () {
+  var BP = 820;
+  var q = new URLSearchParams(location.search);
+  var forced = q.get('view');
+  var h = location.hash || '';
+  function pick() {
+    if (forced === 'desktop' || forced === 'mobile') return forced;
+    var coarse = false;
+    try { coarse = window.matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 700; } catch (e) {}
+    return (window.innerWidth < BP || coarse) ? 'mobile' : 'desktop';
+  }
+  var v = pick();
+  var suffix = forced ? '?view=' + forced : '';
+  location.replace(v + '.html' + suffix + h);
+})();
+</script>
+<noscript><a href="desktop.html">Bản desktop</a> · <a href="mobile.html">Bản mobile</a></noscript>
+</body>
+</html>
